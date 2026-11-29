@@ -6,6 +6,7 @@
 struct tkt_node {
     struct tkt_node *children[256];
     struct sstr *token;
+    int32_t id;
 };
 
 
