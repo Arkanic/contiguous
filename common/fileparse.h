@@ -1,7 +1,6 @@
 #ifndef FILEPARSE_H
 #define FILEPARSE_H
 
-
 #include <stdint.h>
 #include <stdio.h>
 
