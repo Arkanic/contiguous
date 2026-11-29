@@ -17,6 +17,29 @@ if(COMMON_SOURCES)
     )
 endif()
 
+set(TOKENIZER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tokenizer")
+file(GLOB TOKENIZER_LIBRARY_SOURCES CONFIGURE_DEPENDS
+    "${TOKENIZER_DIR}/joiner.c"
+    "${TOKENIZER_DIR}/tokenfile.c"
+    "${TOKENIZER_DIR}/toktrie.c"
+)
+
+if(TOKENIZER_LIBRARY_SOURCES)
+    add_library(tokenizer STATIC ${TOKENIZER_LIBRARY_SOURCES})
+    add_library(tokenizer::tokenizer ALIAS tokenizer)
+    target_include_directories(tokenizer PUBLIC
+        "${TOKENIZER_DIR}"
+    )
+    if(TARGET common)
+        target_link_libraries(tokenizer PUBLIC common)
+    endif()
+
+    if(EXISTS "${TOKENIZER_DIR}/main.c")
+        add_executable(tokenizer-cli "${TOKENIZER_DIR}/main.c")
+        target_link_libraries(tokenizer-cli PRIVATE tokenizer)
+    endif()
+endif()
+
 function(add_project_executable target project_dir)
     cmake_parse_arguments(PROJECT "" "" "SOURCES" ${ARGN})
 
@@ -52,7 +75,9 @@ file(GLOB project_entries LIST_DIRECTORIES true
 foreach(project_dir IN LISTS project_entries)
     if(NOT IS_DIRECTORY "${project_dir}"
         OR project_dir STREQUAL "${CMAKE_CURRENT_SOURCE_DIR}/common"
+        OR project_dir STREQUAL "${TOKENIZER_DIR}"
         OR project_dir STREQUAL "${CMAKE_BINARY_DIR}"
+        OR EXISTS "${project_dir}/CMakeCache.txt"
     )
         continue()
     endif()
