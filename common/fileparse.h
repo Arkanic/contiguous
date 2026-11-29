@@ -33,4 +33,10 @@ char *ss_tostr(struct sstr *s);
 struct sstr *ss_readfile(FILE *fp);
 void ss_writefile(FILE *fp, struct sstr *s);
 
+int fp_readnum_s(FILE *fp, void *value, size_t size);
+void fp_writenum_s(FILE *fp, const void *value, size_t size);
+
+#define fp_readnum(fp, value) fp_readnum_s((fp), (value), sizeof(*(value)))
+#define fp_writenum(fp, value) fp_writenum_s((fp), &(value), sizeof(value))
+
 #endif

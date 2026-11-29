@@ -3,21 +3,17 @@
 #include "fileparse.h"
 
 int main(void) {
-    FILE *fp = fopen("./bruh.txt", "r");
+    FILE *fp = fopen("./bruh.txt", "w");
 
-    struct sstr *hi = ss_readfile(fp);
-    struct sstr *bob = ss_readfile(fp);
-
-    char *one = ss_tostr(hi);
-    char *two = ss_tostr(bob);
-    printf("%s %s\n", one, two);
-    
-    free(one);
-    free(two);
-
+    uint16_t input = 1234;
+    fp_writenum(fp, input);
     fclose(fp);
-    ss_free(hi);
-    ss_free(bob);
+
+    fp = fopen("./bruh.txt", "r");
+    uint16_t num;
+    fp_readnum(fp, &num);
+
+    printf("%d\n", num);
 
     return 0;
 }
