@@ -95,3 +95,16 @@ void tk_addtoken(struct tk_tokenmap *map, struct sstr *token) {
     }
     current_node->token = token; // set the token
 }
+
+void tk_free(struct tk_tokenmap *map) {
+
+    for(uint16_t i = 0; i < 256; i++) {
+        tkt_freerec(map->toktrie.children[i]);
+    }
+
+    for(uint16_t i = 0; i < map->tokencount; i++) {
+        ss_free(map->tokens[i]);
+    }
+
+    free(map);
+}

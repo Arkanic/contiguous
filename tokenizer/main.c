@@ -19,5 +19,11 @@ int main(void) {
 
     tkt_print(&map->toktrie);
 
+    FILE *fp = fopen("./bruh.txt", "w");
+    tk_writefile(fp, map);
+    fclose(fp);
+
+    tk_free(map);
+
     return 0;
 }

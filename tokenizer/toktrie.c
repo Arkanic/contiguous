@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "fileparse.h"
 
 void tkt_init(struct tkt_node *n, struct sstr *token) {
     for(unsigned int i = 0; i < 256; i++) {
