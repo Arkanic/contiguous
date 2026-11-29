@@ -29,6 +29,12 @@ void tkt_freerec(struct tkt_node *node) {
 
 void tkt_print(struct tkt_node *node) {
     printf(": {\n");
+
+    if(node->token != NULL) {
+        ss_print(node->token);
+        printf("\n");
+    }
+
     for(unsigned int i = 0; i < 256; i++) {
         if(node->children[i] != NULL) {
             printf("%c ", i);

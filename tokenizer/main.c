@@ -5,25 +5,11 @@
 #include "toktrie.h"
 
 int main(void) {
-    struct tk_tokenmap *map = tk_blank();
-    
-    struct sstr *h = ss_fromstr("h");
-    struct sstr *hi = ss_fromstr("hi");
-    struct sstr *hilo = ss_fromstr("hilo");
-    struct sstr *bob = ss_fromstr("bob");
-
-    tk_addtoken(map, h);
-    tk_addtoken(map, hilo);
-    tk_addtoken(map, hi);
-    tk_addtoken(map, bob);
-
+    FILE *fp = fopen("./bruh.txt", "r");
+    struct tk_tokenmap *map = tk_readfile(fp);
     tkt_print(&map->toktrie);
-
-    FILE *fp = fopen("./bruh.txt", "w");
-    tk_writefile(fp, map);
-    fclose(fp);
-
     tk_free(map);
+    fclose(fp);
 
     return 0;
 }

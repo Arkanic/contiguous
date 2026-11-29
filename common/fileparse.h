@@ -27,6 +27,8 @@ struct sstr *ss_fromstr(char *str);
  */
 char *ss_tostr(struct sstr *s);
 
+void ss_print(struct sstr *s);
+
 /// from/to file
 
 struct sstr *ss_readfile(FILE *fp);

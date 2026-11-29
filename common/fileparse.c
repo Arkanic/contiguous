@@ -31,6 +31,12 @@ char *ss_tostr(struct sstr *s) {
     return str;
 }
 
+void ss_print(struct sstr *s) {
+    for(uint16_t i = 0; i < s->len; i++) {
+        printf("%c", s->content[i]);
+    }
+}
+
 /// file stuff
 
 struct sstr *ss_readfile(FILE *fp) {
