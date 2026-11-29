@@ -4,16 +4,17 @@
 #include <stdlib.h>
 #include "fileparse.h"
 
-void tkt_init(struct tkt_node *n, struct sstr *token) {
+void tkt_init(struct tkt_node *n, struct sstr *token, int32_t id) {
     for(unsigned int i = 0; i < 256; i++) {
         n->children[i] = NULL;
     }
     n->token = token;
+    n->id = id;
 }
 
-struct tkt_node *tkt_create(struct sstr *token) {
+struct tkt_node *tkt_create(struct sstr *token, int32_t id) {
     struct tkt_node *n = malloc(sizeof(struct tkt_node));
-    tkt_init(n, token);
+    tkt_init(n, token, id);
 
     return n;
 }
@@ -32,7 +33,7 @@ void tkt_print(struct tkt_node *node) {
 
     if(node->token != NULL) {
         ss_print(node->token);
-        printf("\n");
+        printf(" %d \n", node->id);
     }
 
     for(unsigned int i = 0; i < 256; i++) {

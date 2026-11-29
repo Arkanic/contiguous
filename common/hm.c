@@ -163,6 +163,26 @@ void *hm_delete(struct hm_map *map, char *key) {
     }
 }
 
+char **hm_keys(struct hm_map *map) {
+    char **keys = malloc(sizeof(*keys) * map->items);
+    if(keys == NULL && map->items != 0) return NULL;
+
+    unsigned long hashmap_items_index = 0;
+    for(int i = 0; i < (1 << map->size_exp); i++) {
+        struct ll_list *bucket = map->buckets[i];
+        if(bucket == NULL) continue;
+
+        unsigned int len = ll_length(bucket);
+        for(unsigned int j = 0; j < len; j++) {
+            struct hm_element *elem = ll_get(bucket, j);
+            keys[hashmap_items_index] = elem->key;
+            hashmap_items_index++;
+        }
+    }
+
+    return keys;
+}
+
 void **hm_values(struct hm_map *map) {
     unsigned int hashmap_items_index = 0;
     void **hashmap_items = (void **)malloc(sizeof(void *) * map->items);

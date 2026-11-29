@@ -18,5 +18,6 @@ void tk_writefile(FILE *fp, struct tk_tokenmap *map);
 struct tk_tokenmap *tk_blank(void);
 void tk_addtoken(struct tk_tokenmap *map, struct sstr *s);
 void tk_free(struct tk_tokenmap *map);
+void tk_joinaddtoken(struct tk_tokenmap *map, uint16_t before, uint16_t after);
 
 #endif

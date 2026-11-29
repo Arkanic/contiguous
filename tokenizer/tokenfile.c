@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include "tokenfile.h"
 #include "fileparse.h"
 #include "toktrie.h"
@@ -25,7 +26,7 @@ struct tk_tokenmap *tk_readfile(FILE *fp) {
 
     struct tk_tokenmap *map = malloc(sizeof(struct tk_tokenmap));
     map->tokencount = token_count;
-    tkt_init(&map->toktrie, NULL);
+    tkt_init(&map->toktrie, NULL, -1);
 
     // now begin bulk token read
     for(uint16_t i = 0; i < token_count; i++) {
@@ -40,13 +41,14 @@ struct tk_tokenmap *tk_readfile(FILE *fp) {
             unsigned char subtoken = (unsigned char)token->content[j];
             struct tkt_node *next_node = current_node->children[subtoken];
             if(next_node == NULL) {
-                next_node = tkt_create(NULL);
+                next_node = tkt_create(NULL, -1);
                 current_node->children[subtoken] = next_node;
             }
 
             current_node = next_node;
         }
         current_node->token = token; // set the token
+        current_node->id = i;
     }
 
     return map;
@@ -72,7 +74,7 @@ void tk_writefile(FILE *fp, struct tk_tokenmap *map) {
 struct tk_tokenmap *tk_blank(void) {
     struct tk_tokenmap *map = malloc(sizeof(struct tk_tokenmap));
     map->tokencount = 0;
-    tkt_init(&map->toktrie, NULL);
+    tkt_init(&map->toktrie, NULL, -1);
 
     return map;
 }
@@ -87,13 +89,14 @@ void tk_addtoken(struct tk_tokenmap *map, struct sstr *token) {
         unsigned char subtoken = (unsigned char)token->content[j];
         struct tkt_node *next_node = current_node->children[subtoken];
         if(next_node == NULL) {
-            next_node = tkt_create(NULL);
+            next_node = tkt_create(NULL, -1);
             current_node->children[subtoken] = next_node;
         }
 
         current_node = next_node;
     }
     current_node->token = token; // set the token
+    current_node->id = map->tokencount - 1;
 }
 
 void tk_free(struct tk_tokenmap *map) {
@@ -107,4 +110,18 @@ void tk_free(struct tk_tokenmap *map) {
     }
 
     free(map);
+}
+
+void tk_joinaddtoken(struct tk_tokenmap *map, uint16_t before, uint16_t after) {
+    struct sstr *before_s = map->tokens[before];
+    struct sstr *after_s = map->tokens[after];
+
+    char *joinedcontent = malloc(sizeof(char) * (before_s->len + after_s->len));
+    memcpy(joinedcontent, before_s->content, before_s->len);
+    memcpy(joinedcontent + before_s->len, after_s->content, after_s->len);
+    
+    struct sstr *new_s = ss_create(before_s->len + after_s->len, joinedcontent);
+    free(joinedcontent);
+
+    tk_addtoken(map, new_s);
 }
