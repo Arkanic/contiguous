@@ -71,11 +71,11 @@ int fp_readnum_s(FILE *fp, void *value, size_t size) {
 
     for (size_t i = 0; i < size; i++) {
         int byte = fgetc(fp);
-        if (byte == EOF) return NULL;
+        if (byte == EOF) return 0;
         bytes[i] = (unsigned char)byte;
     }
 
-    return 0;
+    return 1;
 }
 
 void fp_writenum_s(FILE *fp, const void *value, size_t size) {

@@ -1,19 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "fileparse.h"
+#include "tokenfile.h"
+#include "toktrie.h"
 
 int main(void) {
-    FILE *fp = fopen("./bruh.txt", "w");
+    struct tk_tokenmap *map = tk_blank();
+    
+    struct sstr *h = ss_fromstr("h");
+    struct sstr *hi = ss_fromstr("hi");
+    struct sstr *hilo = ss_fromstr("hilo");
+    struct sstr *bob = ss_fromstr("bob");
 
-    uint16_t input = 1234;
-    fp_writenum(fp, input);
-    fclose(fp);
+    tk_addtoken(map, h);
+    tk_addtoken(map, hilo);
+    tk_addtoken(map, hi);
+    tk_addtoken(map, bob);
 
-    fp = fopen("./bruh.txt", "r");
-    uint16_t num;
-    fp_readnum(fp, &num);
-
-    printf("%d\n", num);
+    tkt_print(&map->toktrie);
 
     return 0;
 }
